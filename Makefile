@@ -55,6 +55,14 @@ tests_run: unit_tests
 	gcovr --gcov-executable "llvm-cov gcov" --exclude tests/ --txt-metric branch > eca_lb
 	cat eca_lb
 
+docker-install:
+	docker build -f Dockerfile -t $(NAME) .
+
+docker: docker-install
+	echo $(PWD)
+	docker run -it --rm -v '$(PWD):/app' $(NAME):latest fish
+
+
 re: fclean all
 
 # Re-Builds only the source code, not the lib as its too long for me and I'm bored
