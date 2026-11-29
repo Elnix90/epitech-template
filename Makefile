@@ -45,7 +45,7 @@ fclean: clean
 	make -C lib/ fclean
 
 unit_tests: $(NAME) $(TESTS)
-	$(CC) $(CFLAGS) -I include -o $(UNIT_TESTS) $(SOURCE) $(TESTS) -Llib -l$(LIB) $(LDLIBS) --coverage -lcriterion -Wl,--wrap=malloc,--wrap=realloc
+	$(CC) $(CFLAGS) -I include -o $(UNIT_TESTS) $(SOURCE) $(TESTS) -Llib -l$(LIB) $(LDLIBS) --coverage -lcriterion -Wl,--wrap=malloc,--wrap=realloc,--wrap=calloc
 
 tests_run: unit_tests
 	rm -f $(GCDA)
