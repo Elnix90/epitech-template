@@ -25,6 +25,7 @@ OBJ = $(SRC:.c=.o)
 VGCORE = vgcore.*
 GCDO = *.gcno
 GCDA = *.gcda
+ECA = eca_lc eca_lb
 
 CC = epiclang
 CFLAGS = -Wall -Wextra -I lib/include -g
@@ -37,7 +38,7 @@ $(NAME): $(OBJ)
 	$(CC) $(CFLAGS) -o $(NAME) $(OBJ) -Llib -l$(LIB) $(LDLIBS)
 
 clean:
-	rm -f $(OBJ) $(VGCORE) $(UNIT_TESTS) $(GCDO) $(GCDA)
+	rm -f $(OBJ) $(VGCORE) $(UNIT_TESTS) $(GCDO) $(GCDA) $(ECA)
 	./scripts/clean.sh
 
 fclean: clean
