@@ -7,6 +7,8 @@
 
 #include "../include/my.h"
 #include <criterion/criterion.h>
+#include <criterion/internal/assert.h>
+#include <criterion/internal/test.h>
 #include <criterion/redirect.h>
 
 Test(my_sort_int_array, sort_basic_array)

@@ -6,7 +6,8 @@
 */
 
 #include "../include/my.h"
-#include <criterion/criterion.h>
+#include <criterion/internal/assert.h>
+#include <criterion/internal/test.h>
 
 Test(unit, my_getnbr_returns_correct_value)
 {
