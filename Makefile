@@ -43,7 +43,7 @@ all: $(NAME)
 lib: $(LIBMY)
 
 $(LIBMY): $(LIB_OBJ)
-	ar rc $(LIBMY) $(LIB_SRC)
+	ar rc $(LIBMY) $(LIB_OBJ)
 
 $(NAME): $(LIBMY) $(OBJ)
 	$(CC) $(CFLAGS) -o $(NAME) $(OBJ) -Llib -l$(LIB) $(LDLIBS)
@@ -57,7 +57,7 @@ fclean: clean
 	rm -f $(LIBMY)
 
 unit_tests: $(SOURCE) $(LIB_SRC) $(TESTS)
-	$(CC) $(CFLAGS) -I include -o $(UNIT_TESTS) $(SOURCE) $(LIB_SRC) $(TESTS) $(LDLIBS) --coverage -lcriterion -Wl,--wrap=malloc,--wrap=realloc,--wrap=calloc
+	$(CC) $(CFLAGS) -I include -o $(UNIT_TESTS) $(SOURCE) $(LIB_SRC) $(TESTS) -Llib -l$(LIB) $(LDLIBS) --coverage -lcriterion -Wl,--wrap=malloc,--wrap=realloc,--wrap=calloc
 
 tests_run: unit_tests
 	rm -f $(GCDA)
