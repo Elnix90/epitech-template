@@ -13,10 +13,12 @@ SOURCE = src/utils/free_char_array.c
 
 LIB = my
 
+LIB_SRC = $(wildcard lib/src/*.c lib/src/case/*.c)
+
 SRC = $(MAIN) $(SOURCE)
 
 TESTS = tests/wrap_malloc.c \
-	tests/free_char_array_test.c
+	$(wildcard tests/*_test.c)
 
 UNIT_TESTS = unit_tests
 
@@ -45,8 +47,8 @@ fclean: clean
 	rm -f $(NAME)
 	make -C lib/ fclean
 
-unit_tests: $(NAME) $(TESTS)
-	$(CC) $(CFLAGS) -I include -o $(UNIT_TESTS) $(SOURCE) $(TESTS) -Llib -l$(LIB) $(LDLIBS) --coverage -lcriterion -Wl,--wrap=malloc,--wrap=realloc,--wrap=calloc
+unit_tests: $(SOURCE) $(LIB_SRC) $(TESTS)
+	$(CC) $(CFLAGS) -I include -o $(UNIT_TESTS) $(SOURCE) $(LIB_SRC) $(TESTS) $(LDLIBS) --coverage -lcriterion -Wl,--wrap=malloc,--wrap=realloc,--wrap=calloc
 
 tests_run: unit_tests
 	rm -f $(GCDA)
