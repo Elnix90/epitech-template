@@ -5,7 +5,7 @@
 ** is_alnum
 */
 
-#include "my.h"
+#include "../../include/my.h"
 
 int my_isalnum(char const c)
 {

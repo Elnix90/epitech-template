@@ -5,7 +5,7 @@
 ** My implementatino of putnrb
 */
 
-#include "my.h"
+#include "../include/my.h"
 
 int my_put_nbr(int nb)
 {

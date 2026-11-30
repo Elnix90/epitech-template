@@ -5,7 +5,7 @@
 ** showstr
 */
 
-#include "my.h"
+#include "../include/my.h"
 
 int my_showstr(char const *str)
 {

@@ -5,7 +5,7 @@
 ** strncat
 */
 
-#include "my.h"
+#include "../include/my.h"
 
 char *my_strncat(char *dest, char const *src, int nb)
 {
