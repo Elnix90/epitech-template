@@ -56,7 +56,7 @@ fclean: clean
 	rm -f $(NAME)
 	rm -f $(LIBMY)
 
-unit_tests: $(SOURCE) $(LIB_SRC) $(TESTS)
+unit_tests: $(SOURCE) $(LIBMY) $(TESTS)
 	$(CC) $(CFLAGS) -I include -o $(UNIT_TESTS) $(SOURCE) $(LIB_SRC) $(TESTS) -Llib -l$(LIB) $(LDLIBS) --coverage -lcriterion -Wl,--wrap=malloc,--wrap=realloc,--wrap=calloc
 
 tests_run: unit_tests
