@@ -43,13 +43,15 @@ SRC = src/my_compute_power_rec.c \
 	src/case/upper.c \
 	src/my_strchr.c \
 	src/my_strndup.c \
+	src/my_strdup.c \
 
 CC = epiclang
 CFLAGS = -Wall -Wextra -W -I include
 
 TESTS = tests/my_getnbr_test.c \
 	tests/my_sort_int_array_test.c \
-	tests/my_strndup_test.c
+	tests/my_strndup_test.c \
+	tests/my_strdup_test.c
 
 UNIT_TESTS = unit_tests
 
