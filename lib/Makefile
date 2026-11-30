@@ -42,6 +42,7 @@ SRC = src/my_compute_power_rec.c \
 	src/case/my_strupcase.c \
 	src/case/upper.c \
 	src/my_strchr.c \
+	src/my_strndup.c \
 	src/my_strndup.c
 
 CC = epiclang
