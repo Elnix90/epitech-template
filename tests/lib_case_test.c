@@ -108,7 +108,7 @@ Test(my_strupcase, uppercases_every_letter)
 
     cr_assert(my_strupcase(str) == str);
     cr_assert_str_eq(str, "HELLO WORLD 42");
-    cr_assert_str_eq(my_strupcase((char[]) { 0 }), "");
+    cr_assert_str_eq(my_strupcase((char[]){ 0 }), "");
 }
 
 Test(my_strlowcase, lowercases_every_letter)
@@ -117,7 +117,7 @@ Test(my_strlowcase, lowercases_every_letter)
 
     cr_assert(my_strlowcase(str) == str);
     cr_assert_str_eq(str, "hello world 42");
-    cr_assert_str_eq(my_strlowcase((char[]) { 0 }), "");
+    cr_assert_str_eq(my_strlowcase((char[]){ 0 }), "");
 }
 
 Test(my_strcapitalize, capitalizes_words_and_lowercases_the_rest)
