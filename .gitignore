@@ -21,3 +21,6 @@ libmy.a
 
 # Compiled binary
 project_name
+
+# projects pdf
+docs/
