@@ -5,25 +5,30 @@
 ## Makefile
 ##
 
-NAME = projectName
+# This will be the name of the compiled binary
+NAME = project_name
 
 MAIN = src/main.c
 
-SOURCE = src/utils/free_char_array.c
+# Handles up to 3 depth levels for the src files.
+# If you build a tree that goes beyond, simply add a layer
+SOURCE = $(filter-out src/main.c, $(wildcard src/*.c src/*/*.c src/*/*/*.c))
 
 LIB = my
+LIBMY = lib/lib$(LIB).a
 
 LIB_SRC = $(wildcard lib/src/*.c lib/src/case/*.c)
+LIB_OBJ = $(LIB_SRC:.c=.o)
 
 SRC = $(MAIN) $(SOURCE)
+OBJ = $(SRC:.c=.o)
 
 TESTS = tests/wrap_malloc.c \
 	$(wildcard tests/*_test.c)
 
 UNIT_TESTS = unit_tests
 
-OBJ = $(SRC:.c=.o)
-
+# Compiled artifacts to be deleted on `make fclean`
 VGCORE = vgcore.*
 GCDO = *.gcno
 GCDA = *.gcda
@@ -35,8 +40,12 @@ LDLIBS =
 
 all: $(NAME)
 
-$(NAME): $(OBJ)
-	make -C lib
+lib: $(LIBMY)
+
+$(LIBMY): $(LIB_OBJ)
+	ar rc $(LIBMY) $(LIB_SRC)
+
+$(NAME): $(LIBMY) $(OBJ)
 	$(CC) $(CFLAGS) -o $(NAME) $(OBJ) -Llib -l$(LIB) $(LDLIBS)
 
 clean:
@@ -45,7 +54,7 @@ clean:
 
 fclean: clean
 	rm -f $(NAME)
-	make -C lib/ fclean
+	rm -f $(LIBMY)
 
 unit_tests: $(SOURCE) $(LIB_SRC) $(TESTS)
 	$(CC) $(CFLAGS) -I include -o $(UNIT_TESTS) $(SOURCE) $(LIB_SRC) $(TESTS) $(LDLIBS) --coverage -lcriterion -Wl,--wrap=malloc,--wrap=realloc,--wrap=calloc
@@ -71,4 +80,4 @@ re: fclean all
 # Re-Builds only the source code, not the lib as its too long for me and I'm bored
 simple: clean all
 
-.PHONY: all clean fclean re tests_run simple
+.PHONY: all clean fclean re tests_run simple lib
