@@ -5,7 +5,7 @@
 ** my_str_isalpha
 */
 
-#include "my.h"
+#include "../../include/my.h"
 
 int my_str_isalpha(char const *str)
 {
