@@ -17,7 +17,6 @@ Test(upper, works_with_a)
     cr_assert_eq(c, 'A');
 }
 
-
 Test(upper, does_nothing_on_upper_char)
 {
     char c = 'Z';
