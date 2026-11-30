@@ -6,7 +6,8 @@
 */
 
 #include "../include/my.h"
-#include <criterion/criterion.h>
+#include <criterion/internal/assert.h>
+#include <criterion/internal/test.h>
 #include <stdlib.h>
 
 Test(my_strndup, copies_at_most_n_characters)

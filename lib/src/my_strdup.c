@@ -1,6 +1,6 @@
 /*
 ** EPITECH PROJECT, 2026
-** my_strndup.c
+** my_strdup.c
 ** File description:
 ** strndup
 */
