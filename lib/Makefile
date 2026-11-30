@@ -56,6 +56,7 @@ TESTS = tests/my_getnbr_test.c \
 	tests/my_isalpha_test.c \
 	tests/upper_test.c \
 	tests/lower_test.c \
+	tests/my_str_isalpha_test.c \
 
 UNIT_TESTS = unit_tests
 
