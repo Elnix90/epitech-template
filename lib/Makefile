@@ -52,7 +52,8 @@ TESTS = tests/my_getnbr_test.c \
 	tests/my_sort_int_array_test.c \
 	tests/my_strndup_test.c \
 	tests/my_strdup_test.c \
-	tests/my_isalnum_test.c
+	tests/my_isalnum_test.c \
+	tests/my_isalpha_test.c \
 
 UNIT_TESTS = unit_tests
 
