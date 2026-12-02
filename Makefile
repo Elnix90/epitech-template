@@ -74,10 +74,12 @@ docker: docker-install
 	echo $(PWD)
 	docker run -it --rm -v '$(PWD):/app' $(NAME):latest fish
 
+format:
+	./scripts/format.sh
 
 re: fclean all
 
 # Re-Builds only the source code, not the lib as its too long for me and I'm bored
 simple: clean all
 
-.PHONY: all clean fclean re tests_run simple lib
+.PHONY: all clean fclean re tests_run simple lib format docker docker-install
